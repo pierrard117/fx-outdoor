@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configurateur — FX Outdoor</title>
+<meta name="claude:search" content="Site vitrine multipage pour FX Outdoor, importateur de cuisines extérieures au Benelux. Design sombre et futuriste avec éclairage LED animé, collection filtrable, configurateur de cuisine et formulaire de contact. Transitions animées entre les pages.">
+<meta name="description" content="Composez votre cuisine extérieure Lisa Outdoor : modules, finitions, éclairage LED.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <section class="page-hero" style="padding-bottom:60px">
+    <div class="container">
+      <div class="crumbs reveal"><a href="index.html">Accueil</a> / Configurateur</div>
+      <h1><span class="split-line"><span>Composez</span></span><span class="split-line"><span class="glow-text">la vôtre.</span></span></h1>
+      <p class="lead reveal reveal-d2">Choisissez une collection Lisa Outdoor, puis la cuisson, les modules et les finitions. On vous envoie un devis pour cette configuration.</p>
+    </div>
+    <div class="bg-word">CONFIG</div>
+  </section>
+  <section style="padding-top:60px">
+    <div class="container config" data-config>
+      <div class="config-stage reveal">
+        <div class="cfg-photo"><img src="assets/photos/elba.jpg" alt="Photo de la collection choisie"><span>Lisa · <b id="cfg-col-name" style="font-weight:400">Elba</b></span></div>
+        <div class="config-hudbar">
+          <div class="hud" style="position:static">Schéma · Modules <b id="cfg-modules">3</b></div>
+          <label class="switch"><input type="checkbox" id="cfg-light" checked><span class="track"></span><span class="s-txt">NUIT</span></label>
+        </div>
+        <div class="config-render"></div>
+      </div>
+      <div class="config-panel reveal reveal-d1">
+        <div class="step"><div class="step-title"><h3>Collection</h3><span>01</span></div>
+          <div class="opts five">
+            <button class="opt" data-key="col" data-val="elba">Elba</button><button class="opt" data-key="col" data-val="elba-plus">Elba Plus</button><button class="opt" data-key="col" data-val="liberty">Liberty</button><button class="opt" data-key="col" data-val="okinawa">Okinawa</button><button class="opt" data-key="col" data-val="serie-t">Série T</button>
+          </div></div>
+        <div class="step"><div class="step-title"><h3>Longueur</h3><span>02</span></div>
+          <div class="opts" style="grid-template-columns:repeat(4,1fr)">
+            <button class="opt" data-key="size" data-val="2">2 mod.</button><button class="opt" data-key="size" data-val="3">3 mod.</button><button class="opt" data-key="size" data-val="4">4 mod.</button><button class="opt" data-key="size" data-val="5">5 mod.</button>
+          </div></div>
+        <div class="step"><div class="step-title"><h3>Cuisson</h3><span>03</span></div>
+          <div class="opts" style="grid-template-columns:repeat(4,1fr)"><button class="opt" data-key="cook" data-val="grill">Barbecue gaz</button><button class="opt" data-key="cook" data-val="kamado">Kamado</button><button class="opt" data-key="cook" data-val="plancha">Plancha</button><button class="opt" data-key="cook" data-val="pizza">Four pizza</button></div></div>
+        <div class="step"><div class="step-title"><h3>Modules</h3><span>04</span></div>
+          <div class="checks">
+            <label class="check">Évier<input type="checkbox" data-extra="sink"><i></i></label>
+            <label class="check">Réfrigérateur<input type="checkbox" data-extra="fridge"><i></i></label>
+            <label class="check">Tireuse à bière<input type="checkbox" data-extra="beer"><i></i></label>
+            <label class="check">Bloc tiroirs<input type="checkbox" data-extra="drawers"><i></i></label>
+          </div></div>
+        <div class="step"><div class="step-title"><h3>Finition</h3><span>05</span></div>
+          <div class="opts" style="grid-template-columns:repeat(3,1fr)">
+            <button class="opt" data-key="finish" data-val="inox"><i class="chip" style="--c:linear-gradient(90deg,#6f777f,#d2d8dd,#6f777f)"></i>Inox</button>
+            <button class="opt" data-key="finish" data-val="vert"><i class="chip" style="--c:#26493d"></i>Vert</button>
+            <button class="opt" data-key="finish" data-val="anthracite"><i class="chip" style="--c:#2f343a"></i>Anthracite</button>
+            <button class="opt" data-key="finish" data-val="blanc"><i class="chip" style="--c:#e8e6e1"></i>Blanc</button>
+            <button class="opt" data-key="finish" data-val="sable"><i class="chip" style="--c:#c4b495"></i>Sable</button>
+            <button class="opt" data-key="finish" data-val="noir"><i class="chip" style="--c:#18191c"></i>Noir T</button>
+          </div></div>
+        <div class="step"><div class="step-title"><h3>Plan de travail</h3><span>06</span></div>
+          <div class="opts" style="grid-template-columns:repeat(4,1fr)">
+            <button class="opt" data-key="top" data-val="inox"><i class="chip" style="--c:#c3c9ce"></i>Inox</button>
+            <button class="opt" data-key="top" data-val="gres"><i class="chip" style="--c:#a9a397"></i>Grès</button>
+            <button class="opt" data-key="top" data-val="corian"><i class="chip" style="--c:#e2dfd9"></i>Corian</button>
+            <button class="opt" data-key="top" data-val="hpl"><i class="chip" style="--c:#0e0f11"></i>HPL</button>
+          </div></div>
+        <div class="step"><div class="step-title"><h3>Couleur d'ambiance</h3><span>07</span></div><div class="swatches"><button class="swatch" data-led="cyan" aria-label="Cyan"></button><button class="swatch" data-led="amber" aria-label="Ambre"></button><button class="swatch" data-led="white" aria-label="Blanc"></button><button class="swatch" data-led="violet" aria-label="Violet"></button><button class="swatch" data-led="green" aria-label="Vert"></button></div></div>
+        <div class="summary">
+          <span class="ctrl-label">Récapitulatif</span><ul></ul>
+          <a id="cfg-quote" href="contact.html" class="btn btn-solid" style="width:100%;justify-content:center">Recevoir un devis <span class="arrow">→</span></a>
+          <p style="color:var(--muted);font-size:.72rem;margin-top:1rem">Schéma indicatif. Votre projet final sera validé avec nous selon le catalogue Lisa Outdoor.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — FX Outdoor</title>
+<meta name="claude:search" content="Site vitrine multipage pour FX Outdoor, importateur de cuisines extérieures au Benelux. Design sombre et futuriste avec éclairage LED animé, collection filtrable, configurateur de cuisine et formulaire de contact. Transitions animées entre les pages.">
+<meta name="description" content="Contactez FX Outdoor : devis, partenaires, revendeurs.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <div class="crumbs reveal"><a href="index.html">Accueil</a> / Contact</div>
+      <h1><span class="split-line"><span>Parlons de</span></span><span class="split-line"><span class="glow-text">votre projet.</span></span></h1>
+      <p class="lead reveal reveal-d2">Devis, conseil, partenariat : écrivez-nous, on vous répond rapidement.</p>
+    </div>
+    <div class="bg-word">HELLO</div>
+  </section>
+
+  <section>
+    <div class="container contact-grid">
+      <div>
+        <div class="info-block reveal"><span>E-mail</span><a href="mailto:info@fxoutdoor.eu">info@fxoutdoor.eu</a></div>
+        <div class="info-block reveal reveal-d1"><span>Wallonie · Luxembourg</span><p>Xavier Pierrard</p><a href="tel:+32486646280">+32 486 64 62 80</a></div>
+        <div class="info-block reveal reveal-d1"><span>Flandre · Pays-Bas</span><p>Frédéric Sys</p><a href="tel:+32477931697">+32 477 93 16 97</a></div>        <div class="info-block reveal reveal-d3"><span>Zone</span><p>Belgique · Pays-Bas · Luxembourg</p></div>
+        <div class="info-block reveal reveal-d3"><span>Langues</span><p>Français · Nederlands · English</p></div>
+      </div>
+
+      <div class="form reveal" data-form>
+        <div class="tabs"><span class="tab-ind"></span><button type="button" class="tab active" data-type="particulier">Particulier</button><button type="button" class="tab" data-type="pro">Professionnel</button></div>
+        <form novalidate>
+          <input type="hidden" name="type" value="particulier">
+          <div class="fields">
+            <div class="field"><input id="f-name" name="nom" placeholder=" " required><label for="f-name">Nom &amp; prénom</label><span class="bar"></span></div>
+            <div class="field"><input id="f-mail" name="email" type="email" placeholder=" " required><label for="f-mail">E-mail</label><span class="bar"></span></div>
+            <div class="field"><input id="f-tel" name="tel" placeholder=" "><label for="f-tel">Téléphone</label><span class="bar"></span></div>
+            <div class="field static"><select id="f-country" name="pays"><option>Belgique</option><option>Pays-Bas</option><option>Luxembourg</option><option>Autre</option></select><label for="f-country">Pays</label><span class="bar"></span></div>
+            <div class="field full pro-only"><input id="f-co" name="societe" placeholder=" "><label for="f-co">Société &amp; n° TVA</label><span class="bar"></span></div>
+            <div class="field full static"><select id="f-subj" name="sujet"><option>Demande de devis</option><option>Trouver un distributeur</option><option>Partenariat / revendeur</option><option>Service après-vente</option><option>Autre question</option></select><label for="f-subj">Sujet</label><span class="bar"></span></div>
+            <div class="field full"><textarea id="f-msg" name="message" placeholder=" "></textarea><label for="f-msg">Votre projet (dimensions, envies, délais…)</label><span class="bar"></span></div>
+          </div>
+          <div class="form-foot">
+            <small>Vos données servent uniquement à répondre à votre demande.</small>
+            <button type="submit" class="btn btn-solid"><span class="btn-led-dot"></span> Envoyer <span class="arrow">→</span></button>
+          </div>
+        </form>
+        <div class="success"><div>
+          <div class="ring"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div>
+          <h3>Message transmis</h3>
+          <p style="color:var(--muted);margin:.8rem 0 1.6rem">Merci&nbsp;! Notre équipe vous recontacte rapidement.</p>
+          <button type="button" class="btn" data-reset>Nouveau message</button>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="container split" style="align-items:start">
+      <div><span class="eyebrow reveal">FAQ</span><h2 class="reveal reveal-d1">Questions<br>fréquentes.</h2></div>
+      <div class="faq reveal">
+        <div class="faq-item"><button class="faq-q">Où puis-je voir les cuisines Lisa Outdoor&nbsp;?<i></i></button><div class="faq-a"><div><p>Chez nos partenaires distributeurs au Benelux. Consultez la page <a href="partenaires.html" style="color:var(--led)">Nos partenaires</a> ou contactez l'administrateur de votre région.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q">Les cuisines peuvent-elles rester dehors toute l'année&nbsp;?<i></i></button><div class="faq-a"><div><p>Oui. Elles sont faites pour durer dehors. Pour une terrasse en bord de mer, Lisa propose une version en inox 316L, encore plus résistante à l'air salin.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q">Quelle collection choisir&nbsp;?<i></i></button><div class="faq-a"><div><p>Elba pour des lignes très épurées, Elba Plus pour l'effet de plan suspendu, Liberty si le barbecue gaz est au centre, Okinawa pour un kamado, et la Série T pour le tout noir disponible immédiatement. On vous conseille selon votre espace.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q">Quels sont les délais de livraison&nbsp;?<i></i></button><div class="faq-a"><div><p>La Série T est disponible immédiatement. Les autres collections sont fabriquées à la commande en Italie : on vous donne un délai précis avec le devis.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q">Assurez-vous l'installation&nbsp;?<i></i></button><div class="faq-a"><div><p>Oui, par FX Outdoor ou par un installateur partenaire, selon votre région et votre projet (gaz, eau, électricité).</p></div></div></div>
+        <div class="faq-item"><button class="faq-q">Je suis professionnel, comment devenir revendeur&nbsp;?<i></i></button><div class="faq-a"><div><p>Choisissez l'onglet « Professionnel » dans le formulaire ci-dessus. Notre équipe commerciale vous présentera les conditions de partenariat.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="js/main.js"></script>
+</body>
+</html>
