@@ -535,3 +535,28 @@ body.is-leaving .transition .t-logo{animation:fadeIn .3s .35s forwards}
 @media (min-width:981px) and (max-width:1520px){.site-header .brand-name small{display:none}}
 @media (min-width:981px) and (max-width:1120px){.site-header .brand-name{display:none}}
 @media (min-width:1321px) and (max-width:1520px){.nav-links{gap:1.15rem}.nav-links a{letter-spacing:.13em}}
+
+/* ============ HERO — fix mobile (Safari iPhone) ============ */
+.hero.photo{min-height:100vh;min-height:100svh;padding-top:120px;justify-content:flex-start}
+@media (max-width:640px){
+  .hero.photo{padding-top:108px;padding-bottom:40px}
+  .hero.photo::before{background:linear-gradient(180deg,rgba(6,7,8,.88) 0%,rgba(6,7,8,.72) 45%,rgba(6,7,8,.8) 75%,var(--bg) 100%)}
+  .hero.photo h1{font-size:clamp(2.4rem,12vw,3.4rem);margin:1rem 0}
+  .hero.photo .lead{font-size:1rem;color:#c9ced4;margin-bottom:1.8rem}
+  .hero.photo .eyebrow{font-size:.62rem;letter-spacing:.22em}
+  .hero.photo .hero-ctas{flex-direction:column;align-items:stretch}
+  .hero.photo .btn{justify-content:center;padding:.95rem 1.2rem;font-size:.7rem;letter-spacing:.18em}
+  .hero-meta{margin-top:2rem}
+  .hero-meta .now b{font-size:1.05rem}
+  .site-header{background:rgba(6,7,8,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+  .nav{height:68px}
+  .brand svg{width:36px}
+  .brand-name{font-size:.9rem;letter-spacing:.22em}
+  .brand-name small{font-size:.45rem;letter-spacing:.24em}
+}
+
+/* ============ Header : fond noir plein ============ */
+.site-header,.site-header.scrolled{background:#000;border-bottom:1px solid rgba(255,255,255,.1);backdrop-filter:none;-webkit-backdrop-filter:none}
+.site-header .brand,.site-header .brand-name{color:#fff}
+.site-header .brand-name small{color:rgba(255,255,255,.6)}
+@media (max-width:640px){.page-hero{padding:130px 0 60px}}
