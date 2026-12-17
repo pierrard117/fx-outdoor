@@ -300,14 +300,18 @@ if (slides.length) {
   let timer = setInterval(next, 6000);
 }
 
-/* ---------- 3D tilt ---------- */
+/* ---------- 3D tilt + reflet LED ---------- */
 function bindTilt(root = document) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   root.querySelectorAll(".card").forEach(card => {
+    const ref = document.createElement("span"); ref.className = "card-reflet"; card.appendChild(ref);
     card.addEventListener("pointermove", e => {
-      const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      card.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-4px)`;
+      const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.style.transform = `perspective(1000px) rotateY(${(x - 0.5) * 14}deg) rotateX(${(0.5 - y) * 14}deg) translateY(-4px) scale(1.02)`;
+      ref.style.background = `radial-gradient(circle at ${x * 100}% ${y * 100}%, rgba(var(--led-rgb),.28), rgba(255,255,255,.06) 30%, transparent 60%)`;
+      ref.style.opacity = 1;
     });
-    card.addEventListener("pointerleave", () => (card.style.transform = ""));
+    card.addEventListener("pointerleave", () => { card.style.transform = ""; ref.style.opacity = 0; });
   });
 }
 
@@ -529,3 +533,39 @@ document.querySelectorAll(".faq-q").forEach(q => q.addEventListener("click", () 
 /* ---------- Hero parallax ---------- */
 const hp = document.querySelector(".hero-photo");
 if (hp) addEventListener("scroll", () => { hp.style.transform = `translateY(${scrollY * 0.25}px) scale(1.05)`; }, { passive: true });
+
+/* ---------- Traînée de photos dans l'en-tête des collections ---------- */
+(() => {
+  const zone = document.querySelector("[data-trail]");
+  if (!zone || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const photos = COLLECTIONS.flatMap(c => c.photos).map(p => PH + p);
+  photos.forEach(s => (new Image().src = s));
+  const PAS = 110, VIE = 900; // une photo tous les 110 px, visible 0,9 s
+  let k = 0, last = null;
+  const pose = (x, y) => {
+    const im = document.createElement("img");
+    im.src = photos[k++ % photos.length]; im.alt = ""; im.className = "trail-img";
+    im.style.left = x + "px"; im.style.top = y + "px";
+    im.style.setProperty("--rot", (Math.random() * 10 - 5).toFixed(1) + "deg");
+    zone.appendChild(im);
+    requestAnimationFrame(() => im.classList.add("on"));
+    setTimeout(() => { im.classList.remove("on"); setTimeout(() => im.remove(), 400); }, VIE);
+  };
+  zone.addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse") return;
+    const r = zone.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    if (last && Math.hypot(x - last[0], y - last[1]) < PAS) return;
+    last = [x, y]; pose(x, y);
+  });
+  // Téléphone / tablette : les photos apparaissent toutes seules
+  if (matchMedia("(hover: none)").matches) {
+    let on = false, t = 0;
+    new IntersectionObserver(([e]) => (on = e.isIntersecting)).observe(zone);
+    setInterval(() => {
+      if (!on || document.hidden) return;
+      t += 0.9;
+      const w = zone.clientWidth, h = zone.clientHeight;
+      pose(w * (0.55 + 0.35 * Math.sin(t)), h * (0.5 + 0.3 * Math.sin(t * 1.7)));
+    }, 650);
+  }
+})();
