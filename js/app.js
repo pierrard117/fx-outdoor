@@ -244,7 +244,8 @@ if (pl) {
   draw("all");
 }
 
-/* --- forms --- */
+/* --- forms : envoi par FormSubmit vers la boîte mail FX Outdoor --- */
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/info@fxoutdoor.be";
 $$("[data-form]").forEach(form => {
   const tabs = $$(".tab", form), type = $("[name=type]", form);
   tabs.forEach(t => t.addEventListener("click", () => {
@@ -255,10 +256,27 @@ $$("[data-form]").forEach(form => {
   if (pr.get("config")) msg.value = pr.get("config") + "\n\n";
   if (pr.get("produit")) msg.value = `Je voudrais un devis pour : ${pr.get("produit")}.\n\n`;
   if (pr.get("pro")) $('.tab[data-type="pro"]', form)?.click();
-  $("form", form).addEventListener("submit", e => {
+  const f = $("form", form), btn = $("[type=submit]", f), err = document.createElement("p");
+  err.className = "form-err"; err.setAttribute("role", "alert"); $(".form-foot", f).after(err);
+  const honey = document.createElement("input");
+  Object.assign(honey, { type: "text", name: "_honey", tabIndex: -1, autocomplete: "off" });
+  honey.className = "hp"; honey.setAttribute("aria-hidden", "true"); f.append(honey);
+  f.addEventListener("submit", async e => {
     e.preventDefault();
-    // À brancher : Formspree, Netlify Forms ou un autre service d'envoi.
-    form.classList.add("sent");
+    const d = Object.fromEntries(new FormData(f));
+    if (d._honey) return;
+    if (d.type !== "pro") delete d.societe;
+    d._subject = `${d.sujet} · ${d.nom} (${d.type === "pro" ? "pro" : "particulier"}, ${d.pays})`;
+    d._template = "table"; d._captcha = "false"; d.page = location.pathname.split("/").pop() || "index.html";
+    btn.disabled = true; btn.dataset.txt ??= btn.innerHTML; btn.textContent = "Envoi…"; err.textContent = "";
+    try {
+      const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(d) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) === "false") throw new Error(j.message || r.status);
+      form.classList.add("sent");
+    } catch (x) {
+      err.innerHTML = 'L’envoi n’a pas marché. Appelez-nous : <a href="tel:+32486646280">+32 486 64 62 80</a> (Wallonie · Luxembourg) ou <a href="tel:+32477931697">+32 477 93 16 97</a> (Flandre · Pays-Bas).';
+    } finally { btn.disabled = false; btn.innerHTML = btn.dataset.txt; }
   });
   $("[data-again]", form)?.addEventListener("click", () => { form.classList.remove("sent"); $("form", form).reset(); });
 });
