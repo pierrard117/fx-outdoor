@@ -283,6 +283,9 @@ section{padding:clamp(80px,11vw,150px) 0}
 .form-foot small{color:var(--muted);font-size:.8rem;max-width:36ch}
 .done{position:absolute;inset:0;background:var(--bg2);display:grid;place-items:center;text-align:center;padding:2rem;opacity:0;visibility:hidden;transition:.4s}
 .form.sent .done{opacity:1;visibility:visible}
+.form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form-err{margin-top:1rem;font-size:.88rem;color:#ffb4a8}.form-err:empty{display:none}.form-err a{color:var(--led)}
+.form button[disabled]{opacity:.6;cursor:wait}
 .done h3{margin-bottom:.6rem}
 .ctc{display:grid;grid-template-columns:1fr 1.35fr;gap:4vw;align-items:start}
 .ctc-info>div{padding:1.4rem 0;border-bottom:1px solid var(--line)}
