@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /demo-peanuts-7q2k/
+Sitemap: https://pierrard117.github.io/fx-outdoor/sitemap.xml
